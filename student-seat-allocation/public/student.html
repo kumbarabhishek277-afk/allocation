@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Seat — SeatSmart</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/student.css" />
+</head>
+<body>
+
+<!-- Page loader -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">Loading your seat info…</div>
+</div>
+
+<div class="student-layout">
+  <!-- Header -->
+  <header class="student-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <svg width="32" height="32" viewBox="0 0 52 52" fill="none">
+          <rect width="52" height="52" rx="14" fill="rgba(255,255,255,0.15)"/>
+          <path d="M12 38 L26 14 L40 38" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 29 L35 29" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="26" cy="14" r="3" fill="white"/>
+        </svg>
+        <span class="brand-name">SeatSmart</span>
+      </div>
+      <div class="header-user">
+        <div class="user-chip">
+          <div class="user-chip-avatar" id="headerAvatar">S</div>
+          <span id="headerName">Student</span>
+        </div>
+        <button class="logout-chip" onclick="logout()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="student-main">
+    <!-- Hero greeting -->
+    <div class="greeting-section">
+      <h1 class="greeting-title">Hello, <span id="greetName">Student</span> 👋</h1>
+      <p class="greeting-sub">Here's your exam seat information for the upcoming examination.</p>
+    </div>
+
+    <!-- Seat card -->
+    <div class="seat-card-wrapper">
+      <!-- Allocated state -->
+      <div id="allocatedView" class="seat-card hidden">
+        <div class="seat-card-top">
+          <div class="seat-card-badge">✅ Seat Confirmed</div>
+          <div class="exam-label">Exam Hall Pass</div>
+        </div>
+
+        <div class="seat-info-grid">
+          <div class="seat-highlight">
+            <div class="seat-highlight-label">Room</div>
+            <div class="seat-highlight-val" id="roomName">—</div>
+          </div>
+          <div class="seat-divider-v"></div>
+          <div class="seat-highlight">
+            <div class="seat-highlight-label">Seat No.</div>
+            <div class="seat-highlight-val" id="seatNo">—</div>
+          </div>
+        </div>
+
+        <div class="student-detail-grid">
+          <div class="detail-item">
+            <div class="detail-label">Full Name</div>
+            <div class="detail-val" id="detailName">—</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">USN</div>
+            <div class="detail-val" id="detailUSN">—</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Branch</div>
+            <div class="detail-val" id="detailBranch">—</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Semester</div>
+            <div class="detail-val" id="detailSem">—</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Room Capacity</div>
+            <div class="detail-val" id="detailCapacity">—</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Phone</div>
+            <div class="detail-val" id="detailPhone">—</div>
+          </div>
+        </div>
+
+        <div class="seat-card-footer">
+          <div class="footer-note">📌 Please report to your exam room 15 minutes before the start time.</div>
+          <button class="btn-print" onclick="window.print()">🖨 Print Pass</button>
+        </div>
+      </div>
+
+      <!-- Not allocated state -->
+      <div id="notAllocatedView" class="seat-card hidden">
+        <div class="pending-state">
+          <div class="pending-icon">⏳</div>
+          <h2>Seat Not Allocated Yet</h2>
+          <p>The exam administrator hasn't allocated seats yet. Please check back later.</p>
+          <div class="student-detail-grid" style="margin-top:24px">
+            <div class="detail-item">
+              <div class="detail-label">Name</div>
+              <div class="detail-val" id="pendingName">—</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">USN</div>
+              <div class="detail-val" id="pendingUSN">—</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Branch</div>
+              <div class="detail-val" id="pendingBranch">—</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Semester</div>
+              <div class="detail-val" id="pendingSem">—</div>
+            </div>
+          </div>
+          <button class="btn-refresh" onclick="loadSeatInfo()">🔄 Check Again</button>
+        </div>
+      </div>
+
+      <!-- Error: student record not found -->
+      <div id="notFoundView" class="seat-card hidden">
+        <div class="pending-state">
+          <div class="pending-icon">⚠️</div>
+          <h2>Student Record Not Found</h2>
+          <p>Your phone number is not registered as a student in the system.<br>Please contact the exam administrator.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info tips -->
+    <div class="tips-section">
+      <div class="tip-card">
+        <div class="tip-icon">📋</div>
+        <div>
+          <div class="tip-title">Carry your Hall Ticket</div>
+          <div class="tip-body">Bring a valid college ID and printed hall ticket on exam day.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">⏰</div>
+        <div>
+          <div class="tip-title">Arrive Early</div>
+          <div class="tip-body">Report to the exam hall at least 15 minutes before the exam starts.</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🚫</div>
+        <div>
+          <div class="tip-title">No Electronic Devices</div>
+          <div class="tip-body">Mobile phones and electronic devices are not allowed inside.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  // ─── Auth guard ─────────────────────────────────────────────────────────────
+  let currentUser = null;
+
+  (async () => {
+    try {
+      const res = await fetch('/auth/me', { credentials: 'include' });
+      const data = await res.json();
+      if (!data.success) { window.location.href = '/'; return; }
+      currentUser = data.user;
+      if (data.user.role === 'admin') { window.location.href = '/admin'; return; }
+
+      // Populate header
+      document.getElementById('headerName').textContent = data.user.name;
+      document.getElementById('headerAvatar').textContent = data.user.name.charAt(0).toUpperCase();
+      document.getElementById('greetName').textContent = data.user.name.split(' ')[0];
+
+      await loadSeatInfo();
+    } catch {
+      window.location.href = '/';
+    } finally {
+      document.getElementById('pageLoader').classList.add('hidden');
+    }
+  })();
+
+  // ─── Load seat info ──────────────────────────────────────────────────────────
+  async function loadSeatInfo() {
+    if (!currentUser) return;
+    hideAll();
+    try {
+      const res = await fetch(`/seat/student/${currentUser.phone}`, { credentials: 'include' });
+      const data = await res.json();
+
+      if (!data.success) {
+        document.getElementById('notFoundView').classList.remove('hidden');
+        return;
+      }
+
+      if (!data.allocated) {
+        // Student found but no seat yet
+        const s = data.student;
+        document.getElementById('pendingName').textContent = s.name;
+        document.getElementById('pendingUSN').textContent = s.usn;
+        document.getElementById('pendingBranch').textContent = s.branch;
+        document.getElementById('pendingSem').textContent = 'Semester ' + s.semester;
+        document.getElementById('notAllocatedView').classList.remove('hidden');
+        return;
+      }
+
+      // Seat allocated — populate card
+      const { student: s, room: r, seat_no } = data;
+      document.getElementById('roomName').textContent = r.room_name;
+      document.getElementById('seatNo').textContent = seat_no;
+      document.getElementById('detailName').textContent = s.name;
+      document.getElementById('detailUSN').textContent = s.usn;
+      document.getElementById('detailBranch').textContent = s.branch;
+      document.getElementById('detailSem').textContent = 'Semester ' + s.semester;
+      document.getElementById('detailCapacity').textContent = r.capacity + ' seats';
+      document.getElementById('detailPhone').textContent = s.phone;
+      document.getElementById('allocatedView').classList.remove('hidden');
+
+    } catch {
+      document.getElementById('notFoundView').classList.remove('hidden');
+    }
+  }
+
+  function hideAll() {
+    ['allocatedView', 'notAllocatedView', 'notFoundView'].forEach(id =>
+      document.getElementById(id).classList.add('hidden')
+    );
+  }
+
+  async function logout() {
+    await fetch('/auth/logout', { method: 'POST', credentials: 'include' });
+    window.location.href = '/';
+  }
+</script>
+</body>
+</html>

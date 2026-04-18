@@ -1,0 +1,276 @@
+/* css/student.css — Student Panel */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #3730a3;
+  --accent: #06b6d4;
+  --success: #10b981;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --surface: #fff;
+}
+
+html, body { min-height: 100vh; font-family: 'DM Sans', sans-serif; background: #f1f5f9; color: var(--text); }
+
+/* ─── Page loader ─────────────────────────────────────────────────────────── */
+.page-loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(241,245,249,0.92);
+  backdrop-filter: blur(4px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+}
+.page-loader.hidden { display: none; }
+.loader-ring {
+  width: 40px; height: 40px;
+  border: 3px solid #e2e8f0;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-text { font-size: 0.9rem; color: var(--text-muted); }
+.hidden { display: none !important; }
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.student-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 60%, #0f3460 100%);
+  padding: 0 20px;
+  position: sticky; top: 0; z-index: 50;
+}
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-brand { display: flex; align-items: center; gap: 10px; }
+.brand-name { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: #fff; }
+.header-user { display: flex; align-items: center; gap: 10px; }
+
+.user-chip {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 99px;
+  padding: 6px 14px 6px 6px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.user-chip-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; color: #fff;
+}
+.logout-chip {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.logout-chip:hover { background: rgba(239,68,68,0.2); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+
+/* ─── Main ───────────────────────────────────────────────────────────────── */
+.student-main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+/* ─── Greeting ───────────────────────────────────────────────────────────── */
+.greeting-section { margin-bottom: 32px; }
+.greeting-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.greeting-sub { font-size: 1rem; color: var(--text-muted); }
+
+/* ─── Seat card wrapper ─────────────────────────────────────────────────── */
+.seat-card-wrapper { margin-bottom: 36px; }
+.seat-card {
+  background: var(--surface);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 32px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  overflow: hidden;
+  animation: cardIn 0.5s ease forwards;
+}
+@keyframes cardIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Card top ribbon */
+.seat-card-top {
+  background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.seat-card-badge {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+.exam-label {
+  font-family: 'DM Serif Display', serif;
+  color: rgba(255,255,255,0.8);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+/* Seat highlights */
+.seat-info-grid {
+  display: flex;
+  align-items: stretch;
+  padding: 32px 28px;
+  border-bottom: 1px solid var(--border);
+  gap: 0;
+}
+.seat-highlight { flex: 1; text-align: center; }
+.seat-highlight-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.seat-highlight-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.8rem;
+  color: var(--primary);
+  line-height: 1;
+}
+.seat-divider-v {
+  width: 1px;
+  background: var(--border);
+  margin: 0 24px;
+}
+
+/* Student detail grid */
+.student-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border);
+}
+.detail-item {
+  padding: 12px 16px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.detail-item:last-child, .detail-item:nth-last-child(-n+2) { border-bottom: none; }
+.detail-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.detail-val {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Footer */
+.seat-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  background: #fafafa;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-note { font-size: 0.82rem; color: var(--text-muted); }
+.btn-print {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.btn-print:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+/* ─── Pending / not found state ─────────────────────────────────────────── */
+.pending-state { text-align: center; padding: 60px 32px; }
+.pending-icon { font-size: 3.5rem; margin-bottom: 20px; }
+.pending-state h2 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 10px; }
+.pending-state p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; max-width: 380px; margin: 0 auto; }
+.btn-refresh {
+  display: inline-block;
+  margin-top: 24px;
+  background: none;
+  border: 1.5px solid var(--border);
+  color: var(--primary);
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.btn-refresh:hover { border-color: var(--primary); background: #eff6ff; }
+
+/* ─── Tips ───────────────────────────────────────────────────────────────── */
+.tips-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.tip-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.tip-icon { font-size: 1.5rem; flex-shrink: 0; }
+.tip-title { font-weight: 600; font-size: 0.875rem; margin-bottom: 4px; }
+.tip-body { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ─── Print styles ───────────────────────────────────────────────────────── */
+@media print {
+  .student-header, .greeting-section, .tips-section, .seat-card-footer .btn-print { display: none; }
+  .seat-card { box-shadow: none; border: 2px solid #000; }
+  body { background: white; }
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .seat-card-top { flex-direction: column; gap: 10px; text-align: center; }
+  .seat-info-grid { flex-direction: column; gap: 20px; padding: 24px 20px; }
+  .seat-divider-v { display: none; }
+  .seat-highlight-val { font-size: 2.2rem; }
+  .student-detail-grid { grid-template-columns: 1fr 1fr; }
+  .seat-card-footer { flex-direction: column; text-align: center; }
+  .header-inner { gap: 8px; }
+  .user-chip span { display: none; }
+}
