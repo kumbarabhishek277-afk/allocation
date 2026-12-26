@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — SeatSmart</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+
+<!-- Page loader -->
+<div class="page-loader" id="pageLoader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">Loading dashboard…</div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast">
+  <span class="toast-icon" id="toastIcon"></span>
+  <span class="toast-msg" id="toastMsg"></span>
+  <button class="toast-close" onclick="hideToast()">✕</button>
+</div>
+
+<div class="layout">
+  <!-- ─── SIDEBAR ─────────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M2 20h20M4 20V8l8-6 8 6v12M10 20v-6h4v6"/></svg>
+      </div>
+      <div>
+        <div class="sidebar-logo-text">SeatSmart</div>
+        <div class="sidebar-logo-sub">Admin Panel</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Overview</div>
+      <button class="nav-item active" data-section="dashboard" onclick="navigate('dashboard', this)">
+        <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+        Dashboard
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Students</div>
+      <button class="nav-item" data-section="addStudent" onclick="navigate('addStudent', this)">
+        <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></span>
+        Add Student
+      </button>
+      <button class="nav-item" data-section="uploadCSV" onclick="navigate('uploadCSV', this)">
+        <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+        Upload CSV
+      </button>
+      <button class="nav-item" data-section="studentsList" onclick="navigate('studentsList', this)">
+        <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>
+        All Students
+        <span class="nav-badge" id="studentsBadge">0</span>
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Rooms</div>
+      <button class="nav-item" data-section="addRoom" onclick="navigate('addRoom', this)">
+        <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+        Add Room
+      </button>
+      <button class="nav-item" data-section="roomsList" onclick="navigate('roomsList', this)">
+        <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+        All Rooms
+        <span class="nav-badge" id="roomsBadge">0</span>
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Allocations</div>
+      <button class="nav-item" data-section="allocate" onclick="navigate('allocate', this)">
+        <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        Auto-Allocate
+      </button>
+      <button class="nav-item" data-section="viewSeats" onclick="navigate('viewSeats', this)">
+        <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        View Seating
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div>
+          <div class="user-name" id="userName">Admin</div>
+          <div class="user-role">Administrator</div>
+        </div>
+        <button class="logout-btn" onclick="logout()" title="Logout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN CONTENT ──────────────────────────────────────────────── -->
+  <div class="main">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="hamburger" onclick="toggleSidebar()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div>
+          <div class="topbar-title" id="topbarTitle">Dashboard</div>
+          <div class="topbar-sub" id="topbarSub">Overview of the exam seat allocation system</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline btn-sm" onclick="refreshStats()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ═══ DASHBOARD ═══════════════════════════════════════════════ -->
+      <div class="section active" id="section-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-icon blue">🎓</div>
+            <div>
+              <div class="stat-card-val" id="statStudents">—</div>
+              <div class="stat-card-lbl">Total Students</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon green">🏛️</div>
+            <div>
+              <div class="stat-card-val" id="statRooms">—</div>
+              <div class="stat-card-lbl">Exam Rooms</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon purple">🪑</div>
+            <div>
+              <div class="stat-card-val" id="statCapacity">—</div>
+              <div class="stat-card-lbl">Total Capacity</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-icon orange">✅</div>
+            <div>
+              <div class="stat-card-val" id="statAllocated">—</div>
+              <div class="stat-card-lbl">Seats Allocated</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Allocation progress -->
+        <div class="card" style="margin-bottom:24px">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Allocation Progress</div>
+              <div class="card-sub">Percentage of students allocated</div>
+            </div>
+            <span id="allocPct" class="badge badge-blue">0%</span>
+          </div>
+          <div class="card-body">
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="allocBar" style="width:0%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:0.78rem;color:var(--text-muted)">
+              <span id="allocInfo">No allocations yet</span>
+              <span id="remainInfo"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="card">
+          <div class="card-header"><div class="card-title">Quick Actions</div></div>
+          <div class="card-body" style="display:flex;flex-wrap:wrap;gap:12px">
+            <button class="btn btn-fill" onclick="navigate('allocate', document.querySelector('[data-section=allocate]'))">
+              ⚡ Auto-Allocate Seats
+            </button>
+            <button class="btn btn-outline" onclick="navigate('viewSeats', document.querySelector('[data-section=viewSeats]'))">
+              👁 View Seating Chart
+            </button>
+            <button class="btn btn-outline" onclick="navigate('addStudent', document.querySelector('[data-section=addStudent]'))">
+              ➕ Add Student
+            </button>
+            <button class="btn btn-outline" onclick="navigate('uploadCSV', document.querySelector('[data-section=uploadCSV]'))">
+              📥 Upload CSV
+            </button>
+            <button class="btn btn-outline" onclick="navigate('addRoom', document.querySelector('[data-section=addRoom]'))">
+              🏛 Add Room
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ADD STUDENT ═══════════════════════════════════════════ -->
+      <div class="section" id="section-addStudent">
+        <div class="card" style="max-width:600px">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Add Student</div>
+              <div class="card-sub">Enter student details manually</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="addStudentForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Full Name *</label>
+                  <input type="text" id="s_name" placeholder="e.g. Rahul Sharma" required />
+                </div>
+                <div class="field">
+                  <label>USN *</label>
+                  <input type="text" id="s_usn" placeholder="e.g. 1SI21CS001" required />
+                </div>
+                <div class="field">
+                  <label>Branch *</label>
+                  <select id="s_branch" required>
+                    <option value="">Select Branch</option>
+                    <option>CSE</option><option>ISE</option><option>ECE</option>
+                    <option>EEE</option><option>ME</option><option>CE</option>
+                    <option>AIML</option><option>DS</option><option>IOT</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Semester *</label>
+                  <select id="s_semester" required>
+                    <option value="">Select Semester</option>
+                    <option>1</option><option>2</option><option>3</option><option>4</option>
+                    <option>5</option><option>6</option><option>7</option><option>8</option>
+                  </select>
+                </div>
+                <div class="field" style="grid-column:1/-1">
+                  <label>Phone Number *</label>
+                  <input type="tel" id="s_phone" placeholder="10-digit mobile number" maxlength="10" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-fill btn-full" id="addStudentBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                Add Student
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ UPLOAD CSV ════════════════════════════════════════════ -->
+      <div class="section" id="section-uploadCSV">
+        <div class="card" style="max-width:600px">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Upload CSV</div>
+              <div class="card-sub">Bulk import students from a CSV file</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="drop-zone" id="dropZone" onclick="document.getElementById('csvInput').click()">
+              <div class="drop-icon">📄</div>
+              <div class="drop-text">Click or drag & drop CSV file here</div>
+              <div class="drop-sub">Columns: name, usn, branch, semester, phone</div>
+            </div>
+            <input type="file" id="csvInput" accept=".csv" style="display:none" onchange="handleCSVSelect(this)" />
+            <div id="csvPreview" style="margin-top:16px;display:none">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f8fafc;border-radius:8px;border:1px solid var(--border)">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <span style="font-size:1.5rem">📄</span>
+                  <div>
+                    <div id="csvFileName" style="font-size:0.875rem;font-weight:600;color:var(--text)"></div>
+                    <div id="csvFileSize" style="font-size:0.75rem;color:var(--text-muted)"></div>
+                  </div>
+                </div>
+                <button onclick="clearCSV()" style="background:none;border:none;cursor:pointer;color:var(--text-muted)">✕</button>
+              </div>
+              <button class="btn btn-fill btn-full" style="margin-top:12px" onclick="uploadCSV()" id="uploadBtn">
+                📤 Upload & Import Students
+              </button>
+            </div>
+            <div style="margin-top:20px;padding:16px;background:#f8fafc;border-radius:10px;border:1px solid var(--border)">
+              <div style="font-size:0.82rem;font-weight:600;color:var(--text);margin-bottom:8px">📋 CSV Format</div>
+              <code style="font-size:0.78rem;color:var(--text-muted);display:block;line-height:1.8">
+                name,usn,branch,semester,phone<br>
+                Rahul Sharma,1SI21CS001,CSE,5,9876543210<br>
+                Priya Patel,1SI21IS002,ISE,5,9876543211
+              </code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ STUDENTS LIST ════════════════════════════════════════ -->
+      <div class="section" id="section-studentsList">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">All Students</div>
+              <div class="card-sub" id="studentsCountLabel">Loading…</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-outline btn-sm" onclick="loadStudents()">🔄 Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>USN</th>
+                  <th>Branch</th>
+                  <th>Sem</th>
+                  <th>Phone</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-muted)">Loading students…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ADD ROOM ═════════════════════════════════════════════ -->
+      <div class="section" id="section-addRoom">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Add Exam Room</div>
+                <div class="card-sub">Register a new exam hall or classroom</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="addRoomForm" novalidate>
+                <div class="field">
+                  <label>Room Name *</label>
+                  <input type="text" id="r_name" placeholder="e.g. Hall A, Room 101" required />
+                </div>
+                <div class="field">
+                  <label>Seating Capacity *</label>
+                  <input type="number" id="r_capacity" placeholder="e.g. 60" min="1" max="200" required />
+                </div>
+                <button type="submit" class="btn btn-fill btn-full" id="addRoomBtn">
+                  🏛 Add Room
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">All Rooms</div>
+              <div class="card-sub" id="roomsCountLabel">Loading…</div>
+            </div>
+            <div class="table-wrap" style="max-height:340px;overflow-y:auto">
+              <table>
+                <thead>
+                  <tr><th>Room</th><th>Capacity</th><th>Allocated</th><th>Free</th><th></th></tr>
+                </thead>
+                <tbody id="roomsTableBody">
+                  <tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text-muted)">Loading rooms…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ROOMS LIST ════════════════════════════════════════════ -->
+      <div class="section" id="section-roomsList">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">All Exam Rooms</div>
+              <div class="card-sub" id="roomsListLabel">Loading…</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="loadRooms()">🔄 Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Room Name</th><th>Capacity</th><th>Allocated</th><th>Available</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="roomsListBody">
+                <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-muted)">Loading rooms…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ALLOCATE ══════════════════════════════════════════════ -->
+      <div class="section" id="section-allocate">
+        <div style="max-width:600px">
+          <div class="card" style="margin-bottom:24px">
+            <div class="card-header">
+              <div>
+                <div class="card-title">⚡ Auto-Allocate Seats</div>
+                <div class="card-sub">Automatically assign exam seats to all students</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;gap:12px;margin-bottom:24px">
+                <div style="display:flex;align-items:center;gap:12px;padding:14px;background:#f8fafc;border-radius:10px;border:1px solid var(--border)">
+                  <span style="font-size:1.3rem">🔀</span>
+                  <div>
+                    <div style="font-size:0.875rem;font-weight:600">Randomized Order</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted)">Students are shuffled before allocation</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:14px;background:#f8fafc;border-radius:10px;border:1px solid var(--border)">
+                  <span style="font-size:1.3rem">🛡️</span>
+                  <div>
+                    <div style="font-size:0.875rem;font-weight:600">Anti-Cheating Logic</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted)">Same-branch students are spread across seats</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:14px;background:#f8fafc;border-radius:10px;border:1px solid var(--border)">
+                  <span style="font-size:1.3rem">🏛️</span>
+                  <div>
+                    <div style="font-size:0.875rem;font-weight:600">Room-wise Filling</div>
+                    <div style="font-size:0.78rem;color:var(--text-muted)">Rooms are filled respecting max capacity</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px">
+                <button class="btn btn-fill" style="flex:1" onclick="allocateSeats()">
+                  ⚡ Allocate Now
+                </button>
+                <button class="btn btn-danger" style="flex:1" onclick="resetAllocations()">
+                  🗑 Reset All
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ VIEW SEATING ══════════════════════════════════════════ -->
+      <div class="section" id="section-viewSeats">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Seating Arrangement</div>
+              <div class="card-sub" id="seatingSubtitle">All allocated seats</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <select id="roomFilter" class="btn btn-outline btn-sm" onchange="loadAllocations()" style="border-radius:8px">
+                <option value="">All Rooms</option>
+              </select>
+              <button class="btn btn-outline btn-sm" onclick="loadAllocations()">🔄 Refresh</button>
+              <button class="btn btn-success btn-sm" onclick="exportPDF()">📄 Export PDF</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="seatingTable">
+              <thead>
+                <tr>
+                  <th>Seat No</th>
+                  <th>Student Name</th>
+                  <th>USN</th>
+                  <th>Branch</th>
+                  <th>Sem</th>
+                  <th>Room</th>
+                  <th>Phone</th>
+                </tr>
+              </thead>
+              <tbody id="seatingTableBody">
+                <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-muted)">
+                  No allocations found. Run auto-allocate first.
+                </td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /layout -->
+
+<script src="/js/admin.js"></script>
+</body>
+</html>
